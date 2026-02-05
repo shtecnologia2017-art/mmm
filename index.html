@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYM Logística & Envíos | Plataforma Oficial</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === ESTILOS VISUALES MODERNOS === */
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff6b6b;
+            --success: #00b894;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* HEADER */
+        .navbar {
+            background: var(--glass);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(4px);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-contact {
+            background: var(--success);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .btn-contact:hover { transform: scale(1.05); }
+
+        /* CARDS & PANELES */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .glass-panel.wide { max-width: 100%; text-align: left; }
+
+        h2 { color: var(--primary); margin-bottom: 20px; }
+        
+        /* FORMULARIOS */
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; color: var(--dark); font-weight: 600; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+            box-sizing: border-box; /* Importante para que no se desborde */
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .switch-link {
+            margin-top: 20px;
+            display: block;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* UTILIDADES */
+        .hidden { display: none !important; }
+        
+        /* TABLA DE ADMIN */
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: var(--primary); color: white; }
+        tr:hover { background-color: #f1f1f1; }
+
+        /* BADGES */
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: white;
+            font-weight: bold;
+        }
+        .bg-inter { background: #ffc107; color: #000; }
+        .bg-deprisa { background: #dc3545; }
+        .bg-coord { background: #0d6efd; }
+        .bg-ven { background: #198754; }
+
+        /* FOOTER */
+        .footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: auto;
+        }
+        .footer-loc {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .loc-item { background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <nav class="navbar">
+            <a href="#" class="logo"><i class="fas fa-shipping-fast"></i> AYM Logística</a>
+            <div>
+                <a href="https://wa.me/573043225397" target="_blank" class="btn-contact">
+                    <i class="fab fa-whatsapp"></i> 304 322 5397
+                </a>
+            </div>
+        </nav>
+
+        <!-- PANTALLA DE LOGIN -->
+        <div id="view-login" class="glass-panel">
+            <h2><i class="fas fa-user-lock"></i> Iniciar Sesión</h2>
+            <p>Accede para gestionar o rastrear tus envíos.</p>
+            <form id="formLogin">
+                <div class="input-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="usuario@ejemplo.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPass" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Ingresar</button>
+            </form>
+            <span class="switch-link" onclick="switchView('register')">¿No tienes cuenta? Regístrate aquí</span>
+        </div>
+
+        <!-- PANTALLA DE REGISTRO -->
+        <div id="view-register" class="glass-panel hidden">
+            <h2><i class="fas fa-user-plus"></i> Crear Cuenta</h2>
+            <form id="formRegister">
+                <div class="input-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="input-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="input-group">
+                    <label>Teléfono (WhatsApp)</label>
+                    <input type="tel" id="regPhone" required>
+                </div>
+                <div class="input-group">
+                    <label>Crea una Contraseña</label>
+                    <input type="password" id="regPass" required>
+                </div>
+                <button type="submit" class="btn-primary">Registrarse y Enviar Código</button>
+            </form>
+            <span class="switch-link" onclick="switchView('login')">¿Ya tienes cuenta? Inicia sesión</span>
+        </div>
+
+        <!-- PANTALLA VERIFICACIÓN CÓDIGO -->
+        <div id="view-verify" class="glass-panel hidden">
+            <h2><i class="fas fa-envelope-open-text"></i> Verifica tu Correo</h2>
+            <p>Hemos enviado un código de 4 dígitos a tu correo.</p>
+            <div class="alert" style="background: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                <small><i>(Simulación: Tu código es <b id="simulatedCode"></b>)</i></small>
+            </div>
+            <div class="input-group">
+                <input type="text" id="verifyCodeInput" placeholder="Ej: 1234" maxlength="4" style="text-align: center; font-size: 1.5rem; letter-spacing: 5px;">
+            </div>
+            <button onclick="verifyAccount()" class="btn-primary">Confirmar Cuenta</button>
+        </div>
+
+        <!-- PANTALLA CREAR ENVIO (USUARIO) -->
+        <div id="view-dashboard-user" class="glass-panel wide hidden">
+            <div style="display:flex; justify-content:space-between;">
+                <h2>👋 Hola, <span id="userNameDisplay"></span></h2>
+                <button onclick="logout()" style="background:#ff6b6b; color:white; border:none; border-radius:5px; padding:5px 15px; cursor:pointer;">Salir</button>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                
+                <!-- Formulario Nuevo Pedido -->
+                <div>
+                    <h3><i class="fas fa-box"></i> Nuevo Envío</h3>
+                    <form id="formOrder">
+                        <div class="input-group">
+                            <label>Dirección de Recogida</label>
+                            <input type="text" id="orderAddress" placeholder="Barrio, Calle, Número..." required>
+                        </div>
+                        <div class="input-group">
+                            <label>Empresa Transportadora</label>
+                            <select id="orderCompany">
+                                <option value="Interrapidisimo">Interrapidísimo</option>
+                                <option value="Deprisa">Deprisa</option>
+                                <option value="Coordinadora">Coordinadora</option>
+                                <option value="Wed Envíos">Wed Envíos Venezuela</option>
+                            </select>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="input-group">
+                                <label>Tipo Pedido</label>
+                                <select id="orderType">
+                                    <option>Contraentrega</option>
+                                    <option>Crédito</option>
+                                    <option>Pago Anticipado</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Método Pago</label>
+                                <input type="text" id="orderMethod" placeholder="Ej: Nequi" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Solicitar Recogida</button>
+                    </form>
+                </div>
+
+                <!-- Historial -->
+                <div style="background: var(--light); padding: 20px; border-radius: 15px;">
+                    <h3><i class="fas fa-history"></i> Mis Datos Recientes</h3>
+                    <div id="userHistory">
+                        <p class="text-muted">No has realizado solicitudes aún.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA ADMIN (CREADORES) -->
+        <div id="view-dashboard-admin" class="glass-panel wide hidden">
+            <div style="display:flex; justify-content:space-between; align-items: center;">
+                <h2>👑 Panel de Control AYM</h2>
+                <button onclick="logout()" style="background:#ff6b6b; color:white; border:none; border-radius:5px; padding:5px 15px; cursor:pointer;">Cerrar Sesión</button>
+            </div>
+            <p>Visualizando base de datos completa.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Contacto</th>
+                            <th>Dirección</th>
+                            <th>Transportadora</th>
+                            <th>Pago</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- Datos dinámicos -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>📍 Encuéntranos en nuestras sedes</h3>
+        <div class="footer-loc">
+            <div class="loc-item"><i class="fas fa-map-marker-alt"></i> Sede Ospina Pérez: Av 5 #17-38</div>
+            <div class="loc-item"><i class="fas fa-map-marker-alt"></i> Sede Cúcuta 75: Mz D Lt 13</div>
+            <div class="loc-item"><i class="fas fa-map-marker-alt"></i> Sede Ceci: Frente Cancha El Kiosko</div>
+        </div>
+        <p style="margin-top:20px; font-size: 0.8rem; opacity: 0.7;">Sistema desarrollado para AYM Logística</p>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // === CONFIGURACIÓN ===
+        const ADMINS = ['deprisaaym@gmail.com', 'corporaym@gmail.com'];
+        let usersDB = JSON.parse(localStorage.getItem('aym_users')) || [];
+        let ordersDB = JSON.parse(localStorage.getItem('aym_orders')) || [];
+        
+        let tempUser = null; // Para guardar datos mientras verifica código
+        let generatedCode = null;
+        let currentUser = null;
+
+        // === NAVEGACIÓN ===
+        function switchView(viewName) {
+            const views = ['login', 'register', 'verify', 'dashboard-user', 'dashboard-admin'];
+            views.forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
+            document.getElementById('view-' + viewName).classList.remove('hidden');
+        }
+
+        // === REGISTRO & CÓDIGO ===
+        document.getElementById('formRegister').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value.toLowerCase();
+            
+            // Validar si ya existe
+            if(usersDB.find(u => u.email === email)) {
+                alert('Este correo ya está registrado.');
+                return;
+            }
+
+            tempUser = {
+                name: document.getElementById('regName').value,
+                email: email,
+                phone: document.getElementById('regPhone').value,
+                pass: document.getElementById('regPass').value
+            };
+
+            // Generar código aleatorio de 4 dígitos
+            generatedCode = Math.floor(1000 + Math.random() * 9000);
+            
+            // Simular envío de correo (Mostrar en pantalla)
+            document.getElementById('simulatedCode').innerText = generatedCode;
+            switchView('verify');
+        });
+
+        function verifyAccount() {
+            const inputCode = document.getElementById('verifyCodeInput').value;
+            if(inputCode == generatedCode) {
+                usersDB.push(tempUser);
+                localStorage.setItem('aym_users', JSON.stringify(usersDB));
+                alert('¡Cuenta verificada con éxito! Ahora inicia sesión.');
+                switchView('login');
+            } else {
+                alert('Código incorrecto.');
+            }
+        }
+
+        // === LOGIN ===
+        document.getElementById('formLogin').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.toLowerCase();
+            const pass = document.getElementById('loginPass').value;
+
+            // 1. VERIFICAR ADMIN
+            if(ADMINS.includes(email)) {
+                // Simulación de contraseña admin (puedes cambiarla)
+                if(pass === 'adminaym') {
+                    currentUser = { email: email, role: 'admin' };
+                    loadAdminData();
+                    switchView('dashboard-admin');
+                    return;
+                }
+            }
+
+            // 2. VERIFICAR USUARIO
+            const user = usersDB.find(u => u.email === email && u.pass === pass);
+            if(user) {
+                currentUser = user;
+                loadUserData();
+                switchView('dashboard-user');
+            } else {
+                alert('Correo o contraseña incorrectos.');
+            }
+        });
+
+        // === DASHBOARD USUARIO ===
+        function loadUserData() {
+            document.getElementById('userNameDisplay').innerText = currentUser.name;
+            renderUserHistory();
+        }
+
+        document.getElementById('formOrder').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newOrder = {
+                userEmail: currentUser.email, // Relacionar pedido con usuario
+                userName: currentUser.name,
+                userPhone: currentUser.phone,
+                address: document.getElementById('orderAddress').value,
+                company: document.getElementById('orderCompany').value,
+                type: document.getElementById('orderType').value,
+                method: document.getElementById('orderMethod').value,
+                date: new Date().toLocaleDateString()
+            };
+
+            ordersDB.push(newOrder);
+            localStorage.setItem('aym_orders', JSON.stringify(ordersDB));
+            alert('Solicitud de recogida enviada correctamente.');
+            document.getElementById('formOrder').reset();
+            renderUserHistory();
+        });
+
+        function renderUserHistory() {
+            const myOrders = ordersDB.filter(o => o.userEmail === currentUser.email);
+            const container = document.getElementById('userHistory');
+            
+            if(myOrders.length === 0) {
+                container.innerHTML = '<p class="text-muted">Sin envíos aún.</p>';
+                return;
+            }
+
+            let html = '';
+            // Mostrar últimos 3 pedidos
+            myOrders.slice().reverse().slice(0, 3).forEach(order => {
+                html += `
+                    <div style="background:white; padding:10px; margin-bottom:10px; border-radius:8px; border-left: 4px solid var(--primary);">
+                        <b>${order.company}</b><br>
+                        <small>${order.address}</small><br>
+                        <span class="badge bg-success" style="font-size:0.7rem">${order.type}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // === DASHBOARD ADMIN ===
+        function loadAdminData() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+
+            ordersDB.forEach(order => {
+                let badgeClass = '';
+                if(order.company.includes('Inter')) badgeClass = 'bg-inter';
+                else if(order.company.includes('Deprisa')) badgeClass = 'bg-deprisa';
+                else if(order.company.includes('Coordinadora')) badgeClass = 'bg-coord';
+                else badgeClass = 'bg-ven';
+
+                const row = `
+                    <tr>
+                        <td>
+                            <b>${order.userName}</b><br>
+                            <small>${order.userEmail}</small>
+                        </td>
+                        <td>${order.userPhone}</td>
+                        <td>${order.address}</td>
+                        <td><span class="badge ${badgeClass}">${order.company}</span></td>
+                        <td>${order.type} <br> <small>(${order.method})</small></td>
+                        <td>
+                            <a href="https://wa.me/57${order.userPhone}?text=Hola, te contactamos de AYM Logística" target="_blank" class="btn-contact" style="padding:5px 10px; font-size:0.8rem;">
+                                <i class="fab fa-whatsapp"></i> Chat
+                            </a>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('formLogin').reset();
+            switchView('login');
+        }
+    </script>
+</body>
+</html>
